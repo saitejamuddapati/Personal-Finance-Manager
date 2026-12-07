@@ -1,0 +1,208 @@
+# AI Personal Finance Manager - Configuration
+# Version: 2.0
+
+app:
+  name: "AI Personal Finance Manager"
+  version: "2.0.0"
+  debug: false
+  environment: "development"  # development, staging, production
+
+database:
+  type: "sqlite"
+  path: "data/finance_manager.db"
+  backup_enabled: true
+  backup_interval_hours: 24
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  workers: 1
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+    - "http://localhost:8000"
+    - "http://127.0.0.1:8000"
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+ai_models:
+  provider: "groq"
+  model_name: "qwen/qwen3.8-27b"
+  fast_model_name: "qwen/qwen3.8-27b"
+  api_key_env: "GROQ_API_KEY"
+  temperature: 0.2
+  max_tokens: 1500
+  timeout_seconds: 25
+
+  fallback_models:
+    - "openai/gpt-oss-120b"
+    - "openai/gpt-oss-20b"
+
+  task_routing:
+    intent_classification: "qwen/qwen3.8-27b"
+    categorization: "qwen/qwen3.8-27b"
+    nl_transaction_parse: "qwen/qwen3.8-27b"
+    insight_generation: "qwen/qwen3.8-27b"
+    chat_assistant: "qwen/qwen3.8-27b"
+    explanation: "openai/gpt-oss-120b"
+
+ml_models:
+  categorization:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    similarity_threshold: 0.65
+    batch_size: 32
+
+  anomaly_detection:
+    algorithm: "isolation_forest"
+    contamination: 0.05
+    random_state: 42
+
+  forecasting:
+    algorithm: "prophet"
+    periods: 30
+    confidence_interval: 0.95
+
+  clustering:
+    algorithm: "kmeans"
+    n_clusters: 4
+    random_state: 42
+
+financial:
+  default_currency: "INR"
+  supported_currencies:
+    - "INR"
+    - "USD"
+    - "EUR"
+    - "GBP"
+    - "JPY"
+
+  budget_defaults:
+    alert_threshold: 0.8
+    period: "monthly"
+
+  health_score_weights:
+    savings_rate: 0.25
+    spending_volatility: 0.20
+    debt_ratio: 0.20
+    budget_adherence: 0.20
+    emergency_fund_coverage: 0.15
+
+  subscription_detection:
+    min_occurrences: 2
+    max_variance_pct: 0.15
+    lookback_months: 6
+
+file_processing:
+  max_file_size_mb: 25
+  supported_formats:
+    - "csv"
+    - "xlsx"
+    - "xls"
+
+  csv:
+    encoding: "utf-8"
+    date_formats:
+      - "%Y-%m-%d"
+      - "%m/%d/%Y"
+      - "%d/%m/%Y"
+      - "%m-%d-%Y"
+      - "%d-%m-%Y"
+
+  column_mappings:
+    date:
+      - "date"
+      - "transaction_date"
+      - "txn_date"
+      - "value_date"
+      - "date_posted"
+      - "posting_date"
+      - "transaction date"
+    description:
+      - "description"
+      - "transaction_description"
+      - "desc"
+      - "narrative"
+      - "narration"
+      - "particulars"
+      - "memo"
+      - "remarks"
+      - "payee"
+      - "name"
+    amount:
+      - "amount"
+      - "transaction_amount"
+      - "txn_amount"
+      - "value"
+      - "sum"
+    debit:
+      - "debit"
+      - "debit_amount"
+      - "withdrawal"
+      - "withdrawal amt."
+      - "money_out"
+      - "dr"
+    credit:
+      - "credit"
+      - "credit_amount"
+      - "deposit"
+      - "deposit amt."
+      - "money_in"
+      - "cr"
+    category:
+      - "category"
+      - "transaction_category"
+
+cache:
+  enabled: true
+  type: "memory"
+  ttl_seconds: 300
+  max_size_mb: 100
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/finance_manager.log"
+  max_file_size_mb: 10
+  backup_count: 5
+  audit:
+    enabled: true
+    file: "logs/audit.log"
+    log_all_operations: true
+
+performance:
+  max_query_time_seconds: 1.0
+  max_ai_response_time_seconds: 2.0
+  max_file_processing_time_seconds: 5.0
+  async_workers: 4
+  task_queue_size: 100
+
+security:
+  hash_algorithm: "sha256"
+  pbkdf2_iterations: 600000
+  access_token_expire_minutes: 15
+  refresh_token_expire_days: 7
+  max_failed_login_attempts: 5
+  lockout_minutes: 15
+  webhook_replay_window_seconds: 300
+  data_retention_days: 2555
+  session_timeout_minutes: 30
+  rate_limit:
+    enabled: true
+    requests_per_minute: 120
+    auth_requests_per_minute: 15
+    ai_requests_per_minute: 30
+
+features:
+  ai_chat: true
+  ai_insights: true
+  anomaly_detection: true
+  subscription_detection: true
+  spending_forecasting: true
+  behavioral_clustering: true
+  vector_search: true
+  data_versioning: true
+  audit_logging: true
+  upi_webhooks: true
+  goals_engine: true
+  net_worth_tracking: true

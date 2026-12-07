@@ -1,0 +1,22 @@
+date,description,debit,credit,category
+2026-03-01,Salary - Tech Corp,,150000.00,Income
+2026-03-02,Rent Payment,25000.00,,Housing
+2026-03-03,Grocery Store,4500.50,,Food
+2026-03-04,Electric Bill,1200.00,,Utilities
+2026-03-05,Netflix Subscription,649.00,,Entertainment
+2026-03-06,Amazon Shopping,3500.00,,Shopping
+2026-03-07,Restaurant Dinner,1800.00,,Food
+2026-03-08,Uber Ride,450.00,,Transportation
+2026-03-09,Coffee Shop,250.00,,Food
+2026-03-10,Internet Bill,999.00,,Utilities
+2026-03-11,Gym Membership,1500.00,,Health & Fitness
+2026-02-01,Salary - Tech Corp,,150000.00,Income
+2026-02-02,Rent Payment,25000.00,,Housing
+2026-02-03,Grocery Store,5200.00,,Food
+2026-02-05,Netflix Subscription,649.00,,Entertainment
+2026-02-10,Internet Bill,999.00,,Utilities
+2026-02-15,Unusual Large Purchase,45000.00,,Shopping
+2026-01-01,Salary - Tech Corp,,150000.00,Income
+2026-01-02,Rent Payment,25000.00,,Housing
+2026-01-05,Netflix Subscription,649.00,,Entertainment
+2026-01-10,Internet Bill,999.00,,Utilities

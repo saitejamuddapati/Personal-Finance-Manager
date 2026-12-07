@@ -1,0 +1,46 @@
+# Secrets & Environment Variables (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+
+# Databases, Runtime State & Generated Encryption Keys
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/
+backend/data/
+
+# Logs
+logs/
+*.log
+
+# Python Virtual Environments & Caches
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend Dependencies & Build Artifacts
+frontend/node_modules/
+frontend/dist/
+.vercel/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Non-runtime Personal / Planning Docs
+PROJECT_SUMMARY.md
+RESUME_PROJECT_POINTS.md
+docs/
